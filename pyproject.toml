@@ -1,0 +1,21 @@
+[project]
+name = "maf-class"
+version = "0.1.0"
+description = "고등학생 AI 교육 프로그램 2026"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.30.0",
+    "langchain>=0.2.0",
+    "langchain-openai>=0.1.0",
+    "langchain-community>=0.2.0",
+    "gradio>=4.0.0",
+    "chromadb>=0.5.0",
+    "tiktoken",
+    "matplotlib",
+    "pandas",
+    "numpy",
+    "requests",
+    "beautifulsoup4",
+    "python-dotenv",
+    "ipywidgets",
+]

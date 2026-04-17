@@ -1,0 +1,23 @@
+{
+  "name": "AI Class 2026",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install uv && uv sync && echo '✅ 환경 설정 완료!'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-toolsai.jupyter",
+        "ms-python.python",
+        "ms-python.pylint",
+        "GitHub.copilot"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "jupyter.askForKernelRestart": false
+      }
+    }
+  },
+  "forwardPorts": [7860, 8888],
+  "portsAttributes": {
+    "7860": { "label": "Gradio App", "onAutoForward": "openBrowser" }
+  }
+}

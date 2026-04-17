@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.venv/
+chroma_db/
+*.db
+uv.lock
+
+session-08-hackathon/
+session-09-pine-con/
