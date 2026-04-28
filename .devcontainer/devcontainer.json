@@ -1,0 +1,27 @@
+{
+  "name": "MAF AI Class 2026",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": ".venv/bin/python",
+        "jupyter.askForKernelRestart": false
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [7860, 8888],
+  "portsAttributes": {
+    "7860": { "label": "Gradio App", "onAutoForward": "openBrowser" }
+  },
+  "remoteUser": "vscode"
+}
