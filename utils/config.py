@@ -14,10 +14,12 @@ load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 
 def get_client() -> AzureOpenAI:
+    api_key = os.getenv("APIM_SUBSCRIPTION_KEY") or os.getenv("AZURE_OPENAI_KEY")
     return AzureOpenAI(
-        api_key=os.getenv("AZURE_OPENAI_KEY"),
+        api_key=api_key,
         api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-06-01"),
         azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
+        default_headers={"Ocp-Apim-Subscription-Key": api_key} if os.getenv("APIM_SUBSCRIPTION_KEY") else {},
     )
 
 
