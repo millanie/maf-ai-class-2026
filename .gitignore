@@ -19,3 +19,10 @@ wheels/
 # Data
 chroma_db/
 *.db
+
+# Gradio
+.gradio/
+
+# Windows artifacts (NTFS alternate data streams / Endpoint DLP)
+*:sec.endpointdlp
+*:Zone.Identifier
