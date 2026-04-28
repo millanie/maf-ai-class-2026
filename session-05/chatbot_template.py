@@ -9,12 +9,15 @@ from dotenv import load_dotenv
 from openai import AzureOpenAI
 
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+
+api_key = os.getenv("APIM_SUBSCRIPTION_KEY") or os.getenv("AZURE_OPENAI_KEY")
 client = AzureOpenAI(
-    api_key=os.getenv("AZURE_OPENAI_KEY"),
-    api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-06-01"),
+    api_key=api_key,
+    api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-12-01-preview"),
     azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
+    default_headers={"Ocp-Apim-Subscription-Key": api_key},
 )
-MODEL = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o")
+MODEL = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4.1-mini")
 
 # ============================================================
 # 👇 여기를 수정하세요!
@@ -51,11 +54,12 @@ def respond(message, history):
     except Exception as e:
         return f"❌ 오류: {e}"
 
-demo = gr.ChatInterface(
-    respond, title=f"🤖 {BOT_NAME}",
-    description=f"안녕! 나는 {BOT_NAME}이야. 무엇이든 물어봐!",
-    examples=EXAMPLES, type="messages", theme=gr.themes.Soft(),
-)
+with gr.Blocks(theme=gr.themes.Soft()) as demo:
+    gr.ChatInterface(
+        respond, title=f"🤖 {BOT_NAME}",
+        description=f"안녕! 나는 {BOT_NAME}이야. 무엇이든 물어봐!",
+        examples=EXAMPLES,
+    )
 
 if __name__ == "__main__":
     demo.launch(share=True)
